@@ -1,0 +1,27 @@
+# ===== 敏感信息 =====
+.env
+*.key
+
+# ===== MinerU 客户端参考文件（非本项目代码，体积巨大）=====
+app.asar
+app_extracted/
+
+# ===== 用户运行数据（每个人的 PDF 内容不同，不应提交）=====
+layout.json
+layout_translated.json
+translation_cache.json
+tools/layout.json
+tools/layout.md
+
+# ===== Python =====
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# ===== 编辑器/系统 =====
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

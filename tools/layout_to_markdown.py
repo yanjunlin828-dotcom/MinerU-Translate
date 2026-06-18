@@ -148,6 +148,19 @@ def block_to_markdown(block: dict, max_h: float, min_h: float) -> str:
     return ""
 
 
+
+def _vertical_gap(block_a: dict, block_b: dict) -> float:
+    a_bbox = block_a.get("bbox", [0, 0, 0, 0])
+    b_bbox = block_b.get("bbox", [0, 0, 0, 0])
+    return b_bbox[1] - a_bbox[3]
+
+
+def _block_height(block: dict) -> float:
+    bbox = block.get("bbox", [0, 0, 12, 12])
+    h = bbox[3] - bbox[1]
+    return h if h > 0 else 12
+
+
 def collect_title_sizes(pages: list) -> list:
     sizes = []
     for page in pages:
@@ -178,12 +191,33 @@ def layout_json_to_markdown(json_path: str, output_path: str):
     md_parts = []
 
     for page in pages:
-        for block in page.get("para_blocks", []):
+        blocks = page.get("para_blocks", [])
+        for i, block in enumerate(blocks):
             md = block_to_markdown(block, max_h, min_h)
-            if md.strip():
+            if not md.strip():
+                continue
+
+            if md_parts:
+                prev_block = blocks[i - 1] if i > 0 else None
+                cur_type = block.get("type", "")
+                prev_type = prev_block.get("type", "") if prev_block else ""
+
+                # 标题、表格、图片、公式前后始终保留空行
+                if cur_type in ("title", "table", "image", "interline_equation") or \
+                   prev_type in ("title", "table", "image", "interline_equation"):
+                    md_parts.append("\n\n" + md)
+                else:
+                    # 纵向间距小于1.5倍行高则视为同段，用单换行
+                    gap = _vertical_gap(prev_block, block) if prev_block else 999
+                    line_h = _block_height(block)
+                    if gap < line_h * 1.2:
+                        md_parts.append("\n" + md)
+                    else:
+                        md_parts.append("\n\n" + md)
+            else:
                 md_parts.append(md)
 
-    final_md = "\n\n".join(md_parts)
+    final_md = "".join(md_parts)
 
     output_dir = os.path.dirname(output_path)
     if output_dir:
