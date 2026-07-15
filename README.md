@@ -56,7 +56,7 @@ python translate4.py --subject 1 --custom-instruction "遇到 'spike' 统一译�
 
 `--subject` 对应学科编号：`1` 计算机/数学，`2` 物理，`3` 化学，`4` 生物/医学，`5` 经济/金融，`6` 通用学术（编号 7 自定义学科仅支持交互输入，不支持命令行）。
 
-## 配置 API Key（重要：不要把你的 Key 提交到 GitHub）
+## 配置 API Key
 
 程序按以下优先级获取 DeepSeek API Key，**不会把 Key 写入任何文件**：
 
@@ -90,7 +90,6 @@ export DEEPSEEK_API_KEY="你的key"
 python translate4.py
 ```
 
-> ⚠️ 不要把含有真实 Key 的命令、`.env` 文件或终端截图提交/粘贴到 GitHub 仓库、Issue 或 PR 里。`.gitignore` 已排除 `.env`，但环境变量本身只存在于你自己的系统中，不会出现在任何项目文件里，是最安全的方式。
 
 ## 辅助工具：layout.json 转 Markdown
 
